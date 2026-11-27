@@ -1,1 +1,2924 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Girish Lade — Virid Nocturne</title>
+
+    <meta name="description" content="Girish Lade — Independent UI/UX Designer, Full-Stack Developer, Product Builder and Founder of LadeStack.">
+
+    <meta name="author" content="Girish Lade">
+    <meta name="theme-color" content="#081713">
+
+    <meta property="og:title" content="Girish Lade — Designer & Developer">
+    <meta property="og:description" content="Engineer by training. Product builder by choice.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081713'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia' fill='%23f5f3eb' text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+
+    <style>
+
+        /* =====================================
+           01. DESIGN SYSTEM
+        ===================================== */
+
+        :root {
+            --forest: #081713;
+            --forest-light: #10251d;
+            --emerald: #163b30;
+            --sage: #789284;
+            --paper: #c9c5b8;
+            --ivory: #f5f3eb;
+            --ink: #17241e;
+            --muted: #a5b2a9;
+            --line: rgba(245, 243, 235, 0.15);
+
+            --heading: "Bodoni Moda", Georgia, serif;
+            --body: "Manrope", Arial, sans-serif;
+
+            --flower-image: url("https://images.unsplash.com/photo-1780337092518-6f6c276f7d92?auto=format&fit=crop&w=1100&q=85");
+
+            --workspace-image: url("https://images.unsplash.com/photo-1781914476939-91a41b914899?auto=format&fit=crop&w=1200&q=85");
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-color: #34584a #081713;
+        }
+
+        body {
+            background: #090e0b;
+            color: var(--ivory);
+            font-family: var(--body);
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -60px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(5, 12, 9, .72),
+                    rgba(0, 0, 0, .84)
+                ),
+                var(--flower-image) center / cover;
+            filter: blur(30px);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 10%,
+                rgba(0, 0, 0, .6) 100%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        ::selection {
+            color: var(--ivory);
+            background: #34584a;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        a,
+        input,
+        select,
+        textarea {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #91b5a0;
+            outline-offset: 5px;
+        }
+
+        section {
+            scroll-margin-top: 24px;
+        }
+
+        /* =====================================
+           02. WEBSITE CONTAINER
+        ===================================== */
+
+        .site {
+            width: min(100%, 540px);
+            position: relative;
+            margin: 40px auto;
+            background: var(--forest);
+            box-shadow:
+                0 40px 120px rgba(0, 0, 0, .65),
+                0 0 0 1px rgba(255, 255, 255, .06);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding-inline: 46px;
+            text-align: center;
+        }
+
+        .section-padding {
+            padding-block: 85px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 3.5px;
+            font-weight: 700;
+            line-height: 1.8;
+            opacity: .75;
+        }
+
+        .section-title {
+            font-family: var(--heading);
+            font-weight: 400;
+            font-optical-sizing: auto;
+            font-size: clamp(40px, 10vw, 61px);
+            line-height: .95;
+            letter-spacing: -3px;
+            margin: 13px 0 10px;
+        }
+
+        .section-subtitle {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: .7;
+            margin-bottom: 30px;
+        }
+
+        .body-copy {
+            max-width: 335px;
+            margin-inline: auto;
+            font-size: 12px;
+            line-height: 1.95;
+            opacity: .82;
+        }
+
+        .body-copy + .body-copy {
+            margin-top: 19px;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 28px auto;
+            color: var(--sage);
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            width: 48px;
+            height: 1px;
+            background: currentColor;
+            opacity: .4;
+        }
+
+        .ornament span {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 25px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 4px;
+            color: var(--ivory);
+            background: linear-gradient(
+                120deg,
+                #234638,
+                #10271e
+            );
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition:
+                background .3s,
+                transform .3s,
+                box-shadow .3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #0003;
+            background: #34584a;
+        }
+
+        .button-arrow {
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* =====================================
+           03. SCROLL PROGRESS
+        ===================================== */
+
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 100%;
+            background: #a8c4ae;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        /* =====================================
+           04. DESKTOP NAVIGATION
+        ===================================== */
+
+        .side-nav {
+            position: fixed;
+            left: max(30px, calc(50% - 445px));
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+            z-index: 20;
+        }
+
+        .side-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #a2ada4;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color .3s;
+        }
+
+        .side-nav a::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border: 1px solid #a2ada4;
+            border-radius: 50%;
+            transition: all .3s;
+        }
+
+        .side-nav a:hover,
+        .side-nav a.active {
+            color: #fff;
+        }
+
+        .side-nav a.active::before {
+            background: #b9d1bd;
+            border-color: #b9d1bd;
+            box-shadow: 0 0 12px #b9d1bd;
+        }
+
+        .edition-mark {
+            position: fixed;
+            right: max(30px, calc(50% - 420px));
+            top: 50%;
+            writing-mode: vertical-rl;
+            transform: translateY(-50%);
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 5px;
+            color: #8f9d92;
+        }
+
+        /* =====================================
+           05. HERO SECTION
+        ===================================== */
+
+        .hero {
+            position: relative;
+            min-height: 640px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 37px;
+            text-align: center;
+            isolation: isolate;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0 0 auto;
+            width: 100%;
+            height: 85%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(.78) saturate(.65);
+            z-index: -3;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(5, 13, 9, .15) 0%,
+                transparent 25%,
+                rgba(8, 23, 19, .2) 38%,
+                rgba(8, 23, 19, .87) 72%,
+                #081713 93%
+            );
+            z-index: -2;
+        }
+
+        .topbar {
+            position: absolute;
+            top: 25px;
+            left: 28px;
+            right: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .monogram {
+            font-family: var(--heading);
+            font-size: 26px;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .topbar-link {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #ffffff55;
+            padding-block: 4px;
+        }
+
+        .hero-frame {
+            position: absolute;
+            inset: 75px 18px 115px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-index {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: .7;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-family: var(--heading);
+            font-weight: 400;
+            font-size: clamp(83px, 21vw, 125px);
+            line-height: .69;
+            letter-spacing: -8px;
+            padding-inline: 10px;
+            padding-bottom: 23px;
+        }
+
+        .hero h1 span {
+            display: block;
+        }
+
+        .hero h1 span:last-child {
+            font-style: italic;
+            margin-left: 45px;
+            margin-top: 9px;
+        }
+
+        .hero-role {
+            margin-top: 12px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c1ccc3;
+        }
+
+        .hero-location {
+            font-family: var(--heading);
+            font-style: italic;
+            font-size: 17px;
+            margin-top: 12px;
+            color: #b4c1b5;
+        }
+
+        .hero-scroll {
+            margin-top: 25px;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #ffffff35;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* =====================================
+           06. BOTANICAL DECORATIONS
+        ===================================== */
+
+        .floral-band {
+            position: relative;
+            height: 255px;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #284b3c 0%,
+                    #081713 75%
+                );
+        }
+
+        .floral-band img {
+            height: 100%;
+            object-fit: cover;
+            object-position: center 48%;
+            filter: brightness(.83) saturate(.7);
+            transform: scale(1.06);
+            mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 20%,
+                black 75%,
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 20%,
+                black 75%,
+                transparent 100%
+            );
+        }
+
+        .floral-band::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    to bottom,
+                    var(--forest),
+                    transparent 25%,
+                    transparent 75%,
+                    var(--forest)
+                ),
+                linear-gradient(
+                    90deg,
+                    #08171320,
+                    transparent 40%,
+                    #08171320
+                );
+            pointer-events: none;
+        }
+
+        .floral-band.large {
+            height: 310px;
+        }
+
+        .floral-band.small {
+            height: 205px;
+        }
+
+        .flower-corner {
+            position: absolute;
+            width: 180px;
+            height: 220px;
+            background: var(--flower-image) center / cover;
+            filter: brightness(.75) saturate(.7);
+            mask-image: radial-gradient(
+                ellipse at center,
+                black 20%,
+                transparent 72%
+            );
+            -webkit-mask-image: radial-gradient(
+                ellipse at center,
+                black 20%,
+                transparent 72%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower-corner.left {
+            top: -60px;
+            left: -72px;
+            transform: rotate(-25deg);
+        }
+
+        .flower-corner.right {
+            bottom: -65px;
+            right: -65px;
+            transform: rotate(25deg);
+        }
+
+        /* =====================================
+           07. PAPER SECTION & TORN EDGES
+        ===================================== */
+
+        .paper {
+            position: relative;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .paper::before,
+        .paper::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 22px;
+            background: var(--paper);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .paper::before {
+            top: -21px;
+            clip-path: polygon(
+                0 100%, 0 47%, 3% 63%, 5% 29%,
+                8% 51%, 11% 16%, 13% 57%, 17% 36%,
+                20% 67%, 23% 21%, 27% 48%, 30% 5%,
+                33% 41%, 37% 25%, 40% 65%, 44% 44%,
+                47% 18%, 50% 37%, 54% 8%, 57% 55%,
+                60% 28%, 63% 63%, 67% 38%, 70% 14%,
+                73% 52%, 77% 30%, 80% 63%, 84% 22%,
+                87% 49%, 90% 8%, 93% 45%, 96% 25%,
+                100% 62%, 100% 100%
+            );
+        }
+
+        .paper::after {
+            bottom: -21px;
+            transform: rotate(180deg);
+            clip-path: polygon(
+                0 100%, 0 47%, 3% 63%, 5% 29%,
+                8% 51%, 11% 16%, 13% 57%, 17% 36%,
+                20% 67%, 23% 21%, 27% 48%, 30% 5%,
+                33% 41%, 37% 25%, 40% 65%, 44% 44%,
+                47% 18%, 50% 37%, 54% 8%, 57% 55%,
+                60% 28%, 63% 63%, 67% 38%, 70% 14%,
+                73% 52%, 77% 30%, 80% 63%, 84% 22%,
+                87% 49%, 90% 8%, 93% 45%, 96% 25%,
+                100% 62%, 100% 100%
+            );
+        }
+
+        .paper-texture {
+            position: absolute;
+            inset: 0;
+            opacity: .11;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.45' filter='url(%23n)'/%3E%3C/svg%3E");
+            mix-blend-mode: multiply;
+        }
+
+        /* =====================================
+           08. ABOUT
+        ===================================== */
+
+        .about {
+            padding-top: 15px;
+            padding-bottom: 90px;
+        }
+
+        .about .section-title {
+            font-size: 47px;
+        }
+
+        .about-quote {
+            margin: 35px 0;
+            font-family: var(--heading);
+            font-style: italic;
+            font-size: 29px;
+            line-height: 1.25;
+            letter-spacing: -.8px;
+            color: #e6e8df;
+        }
+
+        .about-name {
+            font-family: var(--heading);
+            font-size: 34px;
+            line-height: 1;
+        }
+
+        .about-signature {
+            margin-top: 31px;
+        }
+
+        .about-signature small {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           09. PROFESSIONAL JOURNEY
+        ===================================== */
+
+        .journey {
+            padding-block: 65px 85px;
+        }
+
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 38px;
+            margin-top: 38px;
+        }
+
+        .timeline-item {
+            position: relative;
+            max-width: 310px;
+            margin-inline: auto;
+        }
+
+        .timeline-number {
+            font-family: var(--heading);
+            font-size: 48px;
+            color: #466653;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .timeline-item h3 {
+            font-family: var(--heading);
+            font-size: 29px;
+            font-weight: 400;
+            letter-spacing: -.9px;
+            line-height: 1.15;
+            margin: 5px 0 10px;
+        }
+
+        .timeline-item p {
+            font-size: 11px;
+            line-height: 1.9;
+            color: #505b50;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: "✦";
+            position: absolute;
+            bottom: -27px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            color: #7c897a;
+        }
+
+        /* =====================================
+           10. EXPERTISE
+        ===================================== */
+
+        .expertise {
+            position: relative;
+            padding-top: 85px;
+            isolation: isolate;
+        }
+
+        .expertise-background {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(
+                    to bottom,
+                    #081713 0%,
+                    #081713a8 45%,
+                    #081713 100%
+                ),
+                var(--workspace-image) center / cover;
+            opacity: .6;
+        }
+
+        .skill-circles {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 42px;
+            padding-left: 14px;
+        }
+
+        .skill-circle {
+            width: 68px;
+            aspect-ratio: 1;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            margin-left: -14px;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            font-weight: 700;
+            transition: transform .3s;
+        }
+
+        .skill-circle:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-circle:nth-child(1) {
+            background: #080c09;
+        }
+
+        .skill-circle:nth-child(2) {
+            background: #c9c5b8;
+            color: #17241e;
+        }
+
+        .skill-circle:nth-child(3) {
+            background: #163b30;
+        }
+
+        .skill-circle:nth-child(4) {
+            background: #f5f3eb;
+            color: #17241e;
+        }
+
+        .skill-circle:nth-child(5) {
+            background: #34584a;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .skill-item {
+            padding: 25px 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .skill-item:nth-child(odd) {
+            border-right: 1px solid var(--line);
+        }
+
+        .skill-item h3 {
+            font-family: var(--heading);
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .skill-item p {
+            margin-top: 8px;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           11. FEATURED WORK
+        ===================================== */
+
+        .work {
+            padding-top: 25px;
+            padding-bottom: 70px;
+        }
+
+        .project {
+            text-align: left;
+            margin-top: 45px;
+        }
+
+        .project-number {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: var(--muted);
+        }
+
+        .project-art {
+            position: relative;
+            overflow: hidden;
+            min-height: 225px;
+            background:
+                radial-gradient(
+                    ellipse at 80% 0%,
+                    #34584a,
+                    transparent 65%
+                ),
+                #13271f;
+            border: 1px solid #ffffff12;
+        }
+
+        .project-art img {
+            height: 240px;
+            object-fit: cover;
+            opacity: .65;
+            transition: transform .8s, opacity .5s;
+        }
+
+        .project:hover .project-art img {
+            transform: scale(1.06);
+            opacity: .9;
+        }
+
+        .project-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                #0009,
+                transparent 60%
+            );
+            pointer-events: none;
+        }
+
+        .project-art-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2;
+            font-family: var(--heading);
+            font-size: 37px;
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+
+        .project-description {
+            padding-top: 17px;
+        }
+
+        .project-description h3 {
+            font-family: var(--heading);
+            font-size: 33px;
+            font-weight: 400;
+            letter-spacing: -1.2px;
+            line-height: 1.2;
+        }
+
+        .project-description p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 8px;
+            line-height: 1.9;
+        }
+
+        .project-link {
+            display: inline-flex;
+            gap: 14px;
+            margin-top: 15px;
+            align-items: center;
+            border-bottom: 1px solid #ffffff45;
+            padding-bottom: 5px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: gap .3s;
+        }
+
+        .project-link:hover {
+            gap: 22px;
+        }
+
+        /* LadeStack custom graphic */
+
+        .brand-art {
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-orbit {
+            position: absolute;
+            width: 185px;
+            aspect-ratio: 1;
+            border: 1px solid #a0bba33d;
+            border-radius: 50%;
+        }
+
+        .brand-orbit::before,
+        .brand-orbit::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid #a0bba325;
+        }
+
+        .brand-orbit::before {
+            inset: -20px;
+        }
+
+        .brand-orbit::after {
+            inset: 18px;
+        }
+
+        .brand-wordmark {
+            position: relative;
+            z-index: 3;
+            font-family: var(--heading);
+            font-size: 56px;
+            letter-spacing: -4px;
+            text-shadow: 0 8px 30px #0007;
+        }
+
+        .brand-art .brand-caption {
+            position: absolute;
+            bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 8px;
+            color: #b6c3b8;
+            z-index: 3;
+        }
+
+        /* Custom code editor artwork */
+
+        .editor-art {
+            padding: 22px;
+            display: grid;
+            place-items: center;
+        }
+
+        .editor {
+            position: relative;
+            width: 100%;
+            border: 1px solid #ffffff20;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #0b1510;
+            box-shadow: 0 20px 40px #0005;
+            z-index: 2;
+            transition: transform .4s;
+        }
+
+        .project:hover .editor {
+            transform: translateY(-4px);
+        }
+
+        .editor-top {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 11px;
+            background: #17271e;
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .editor-top i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #728b78;
+        }
+
+        .editor-top span {
+            margin-left: auto;
+            color: #a3b5a8;
+            font-size: 8px;
+        }
+
+        .editor-body {
+            padding: 20px 13px;
+            font-family: monospace;
+            font-size: 10px;
+            line-height: 1.9;
+            overflow: hidden;
+        }
+
+        .code-comment {
+            color: #779783;
+        }
+
+        .code-key {
+            color: #bfcba8;
+        }
+
+        .code-text {
+            color: #e2e2d5;
+        }
+
+        .code-string {
+            color: #9dbf9e;
+        }
+
+        .editor-status {
+            padding: 7px 12px;
+            border-top: 1px solid #ffffff12;
+            font-size: 8px;
+            color: #9cb5a2;
+        }
+
+        .project-footer {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        /* =====================================
+           12. PHILOSOPHY / DETAILS
+        ===================================== */
+
+        .philosophy {
+            padding-block: 75px 90px;
+        }
+
+        .principles {
+            margin-top: 40px;
+        }
+
+        .principle {
+            padding-block: 22px;
+            border-top: 1px solid #17241e22;
+        }
+
+        .principle:last-child {
+            border-bottom: 1px solid #17241e22;
+        }
+
+        .principle h3 {
+            font-family: var(--heading);
+            font-size: 27px;
+            font-weight: 400;
+            letter-spacing: -.8px;
+        }
+
+        .principle p {
+            font-size: 11px;
+            line-height: 1.9;
+            color: #505b50;
+            margin-top: 5px;
+        }
+
+        /* =====================================
+           13. LOCATION
+        ===================================== */
+
+        .location {
+            padding-top: 25px;
+        }
+
+        .location-name {
+            font-family: var(--heading);
+            font-size: 33px;
+            font-weight: 400;
+            margin-top: 24px;
+        }
+
+        .location-label {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .location-picture {
+            position: relative;
+            margin-top: 34px;
+            height: 275px;
+            overflow: hidden;
+            background: #163b30;
+        }
+
+        .location-picture img {
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.6) brightness(.7);
+        }
+
+        .location-picture::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                var(--forest),
+                transparent 33%,
+                transparent 65%,
+                var(--forest)
+            );
+        }
+
+        .location-note {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        /* =====================================
+           14. CONTACT / QUESTIONNAIRE
+        ===================================== */
+
+        .contact {
+            padding-top: 35px;
+            padding-bottom: 55px;
+        }
+
+        .contact-headline {
+            font-family: var(--heading);
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin: 20px 0;
+        }
+
+        .contact-form {
+            text-align: left;
+            margin-top: 35px;
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        .field label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 1.6px;
+            color: #b3c0b5;
+            margin-bottom: 7px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ffffff1d;
+            border-radius: 3px;
+            color: var(--ivory);
+            background: #ffffff05;
+            font-size: 12px;
+            transition:
+                border-color .3s,
+                background .3s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #789284;
+            background: #ffffff08;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #819085;
+        }
+
+        .field select {
+            color-scheme: dark;
+        }
+
+        .field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .contact-form .button {
+            width: 100%;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 11px;
+        }
+
+        .form-status {
+            text-align: center;
+            font-size: 11px;
+            margin-top: 12px;
+            color: #bdd5bf;
+        }
+
+        .email-direct {
+            margin-top: 25px;
+        }
+
+        .email-direct a {
+            font-family: var(--heading);
+            font-size: 23px;
+            border-bottom: 1px solid #ffffff25;
+        }
+
+        .copy-email {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            margin-top: 11px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .copy-email:hover {
+            color: white;
+        }
+
+        /* =====================================
+           15. FOOTER
+        ===================================== */
+
+        .footer {
+            text-align: center;
+            padding: 5px 30px 33px;
+        }
+
+        .footer-title {
+            font-family: var(--heading);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 51px;
+            letter-spacing: -3px;
+            line-height: 1.15;
+        }
+
+        .footer-tagline {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .socials {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 28px 0;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: #c1cfc3;
+            transition: color .3s;
+        }
+
+        .socials a:hover {
+            color: white;
+        }
+
+        .socials svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 22px;
+            font-size: 8px;
+            color: #8d9b91;
+            letter-spacing: 1px;
+        }
+
+        .photo-credit {
+            display: block;
+            margin-top: 9px;
+            font-size: 8px;
+            opacity: .8;
+        }
+
+        .back-to-top {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #ffffff28;
+            border-radius: 50%;
+            margin: 24px auto 0;
+            font-size: 15px;
+            transition: background .3s;
+        }
+
+        .back-to-top:hover {
+            background: var(--emerald);
+        }
+
+        /* =====================================
+           16. SCROLL ANIMATIONS
+        ===================================== */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition:
+                opacity .85s ease,
+                transform .85s cubic-bezier(.2,.75,.25,1);
+        }
+
+        .js .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero h1,
+        .hero-index,
+        .hero-role,
+        .hero-location {
+            animation: hero-enter 1.25s ease both;
+        }
+
+        .hero h1 {
+            animation-delay: .15s;
+        }
+
+        .hero-role {
+            animation-delay: .3s;
+        }
+
+        @keyframes hero-enter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================
+           17. MOBILE NAVIGATION
+        ===================================== */
+
+        .mobile-nav {
+            display: none;
+        }
+
+        /* =====================================
+           18. RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 950px) {
+
+            .side-nav,
+            .edition-mark {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .site {
+                margin: 0 auto;
+                width: 100%;
+                box-shadow: none;
+                padding-bottom: 65px;
+            }
+
+            .hero {
+                min-height: 610px;
+                min-height: min(740px, 94svh);
+            }
+
+            .hero h1 {
+                font-size: clamp(78px, 22vw, 116px);
+                letter-spacing: -6px;
+            }
+
+            .content {
+                padding-inline: 28px;
+            }
+
+            .section-padding {
+                padding-block: 65px;
+            }
+
+            .floral-band {
+                height: 220px;
+            }
+
+            .floral-band.large {
+                height: 255px;
+            }
+
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                justify-content: space-around;
+                padding: 13px 7px;
+                padding-bottom: max(
+                    13px,
+                    env(safe-area-inset-bottom)
+                );
+                background: rgba(8, 23, 19, .94);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-top: 1px solid #ffffff15;
+            }
+
+            .mobile-nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                color: #a1b2a5;
+                font-size: 8px;
+                text-transform: uppercase;
+                letter-spacing: .7px;
+            }
+
+            .mobile-nav a.active {
+                color: white;
+            }
+
+            .mobile-nav svg {
+                width: 19px;
+                height: 19px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.4;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .content {
+                padding-inline: 21px;
+            }
+
+            .hero h1 {
+                font-size: 76px;
+            }
+
+            .skill-circle {
+                width: 61px;
+            }
+
+            .section-title {
+                font-size: 43px;
+            }
+
+            .brand-wordmark {
+                font-size: 48px;
+            }
+
+            .editor-body {
+                font-size: 8px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll Progress -->
+
+    <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Desktop Navigation -->
+
+    <nav class="side-nav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#work">Selected work</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="edition-mark" aria-hidden="true">
+        Independent Portfolio — Est. 2026
+    </div>
+
+    <main class="site">
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero" id="home">
+
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1781914476939-91a41b914899?auto=format&fit=crop&w=1100&q=85"
+                alt="A cinematic developer workspace with monitors and greenery"
+                width="1100"
+                height="1400"
+                fetchpriority="high"
+            >
+
+            <div class="hero-frame"></div>
+
+            <header class="topbar">
+                <a class="monogram" href="#home" aria-label="Girish Lade home">
+                    GL.
+                </a>
+
+                <a class="topbar-link" href="#contact">
+                    Get in touch
+                </a>
+            </header>
+
+            <div class="hero-index">
+                Independent Portfolio / India
+            </div>
+
+            <h1>
+                <span>Girish</span>
+                <span>Lade</span>
+            </h1>
+
+            <p class="hero-role">
+                Designer · Developer · Founder
+            </p>
+
+            <p class="hero-location">
+                Building digital experiences with intention.
+            </p>
+
+            <a href="#about" class="hero-scroll" aria-label="Discover my portfolio">
+                ↓
+            </a>
+
+        </section>
+
+        <!-- Botanical Transition -->
+
+        <div class="floral-band large" aria-hidden="true">
+            <img
+                src="https://images.unsplash.com/photo-1780337092518-6f6c276f7d92?auto=format&fit=crop&w=1100&q=85"
+                alt=""
+                width="1100"
+                height="650"
+                loading="lazy"
+            >
+        </div>
+
+        <!-- =================================
+             ABOUT
+        ================================== -->
+
+        <section id="about" class="about">
+
+            <div class="content reveal">
+
+                <p class="eyebrow">A little introduction</p>
+
+                <h2 class="section-title">
+                    Hello, I'm Girish.
+                </h2>
+
+                <p class="section-subtitle">
+                    A designer. A developer. A curious mind.
+                </p>
+
+                <p class="body-copy">
+                    I'm Girish Balaso Lade, an independent
+                    UI/UX designer, full-stack developer
+                    and the founder of LadeStack, based in India.
+                </p>
+
+                <p class="body-copy">
+                    I combine an engineering mindset with a
+                    design-led approach to create useful,
+                    accessible and privacy-conscious digital
+                    products.
+                </p>
+
+                <div class="ornament">
+                    <span>✧</span>
+                </div>
+
+                <blockquote class="about-quote">
+                    Engineer by training.<br>
+                    Product builder by choice.
+                </blockquote>
+
+                <p class="body-copy">
+                    I believe technology should simplify life,
+                    empower creativity and make meaningful
+                    ideas accessible to everyone.
+                </p>
+
+                <div class="about-signature">
+                    <p class="about-name">Girish Lade</p>
+                    <small>Founder of LadeStack</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             JOURNEY — PAPER SECTION
+        ================================== -->
+
+        <section id="journey" class="paper journey">
+
+            <div class="paper-texture"></div>
+            <div class="flower-corner left"></div>
+            <div class="flower-corner right"></div>
+
+            <div class="content">
+
+                <div class="reveal">
+
+                    <p class="eyebrow">The story so far</p>
+
+                    <h2 class="section-title">Journey</h2>
+
+                    <p class="section-subtitle">
+                        From curiosity to creation
+                    </p>
+
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-number">01</div>
+
+                        <h3>Engineering Roots</h3>
+
+                        <p>
+                            A foundation in Mechanical Engineering
+                            shaped my systematic thinking,
+                            problem-solving abilities and curiosity
+                            about how things work.
+                        </p>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-number">02</div>
+
+                        <h3>Discovering Design</h3>
+
+                        <p>
+                            Exploring interface design, visual
+                            systems and human-centered experiences
+                            opened a new creative direction.
+                        </p>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-number">03</div>
+
+                        <h3>Building for the Web</h3>
+
+                        <p>
+                            Turning ideas into functional
+                            applications through frontend and
+                            full-stack web development.
+                        </p>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-number">04</div>
+
+                        <h3>Creating LadeStack</h3>
+
+                        <p>
+                            Building an independent ecosystem
+                            of developer utilities, practical
+                            applications and browser-first
+                            software products.
+                        </p>
+
+                    </article>
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-number">05</div>
+
+                        <h3>What's Next?</h3>
+
+                        <p>
+                            Continuing to explore AI-assisted
+                            development, browser-native computing
+                            and thoughtful digital experiences.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             EXPERTISE
+        ================================== -->
+
+        <section class="expertise section-padding" id="expertise">
+
+            <div class="expertise-background"></div>
+
+            <div class="content">
+
+                <div class="reveal">
+
+                    <p class="eyebrow">Tools of creation</p>
+
+                    <h2 class="section-title">Expertise</h2>
+
+                    <p class="section-subtitle">
+                        Where design meets technology
+                    </p>
+
+                    <p class="body-copy">
+                        A multidisciplinary approach to
+                        designing, developing and delivering
+                        meaningful digital products.
+                    </p>
+
+                    <div class="skill-circles">
+
+                        <div class="skill-circle">UI</div>
+                        <div class="skill-circle">UX</div>
+                        <div class="skill-circle">DEV</div>
+                        <div class="skill-circle">AI</div>
+                        <div class="skill-circle">WEB</div>
+
+                    </div>
+
+                </div>
+
+                <div class="skill-list reveal">
+
+                    <article class="skill-item">
+                        <h3>UI Design</h3>
+                        <p>Interfaces & Visual Systems</p>
+                    </article>
+
+                    <article class="skill-item">
+                        <h3>UX Design</h3>
+                        <p>Research & User Experience</p>
+                    </article>
+
+                    <article class="skill-item">
+                        <h3>Frontend</h3>
+                        <p>HTML, CSS & JavaScript</p>
+                    </article>
+
+                    <article class="skill-item">
+                        <h3>Full Stack</h3>
+                        <p>Applications & Architecture</p>
+                    </article>
+
+                    <article class="skill-item">
+                        <h3>AI Workflows</h3>
+                        <p>Creative Development</p>
+                    </article>
+
+                    <article class="skill-item">
+                        <h3>Product</h3>
+                        <p>Ideas, Prototypes & Building</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             FEATURED PROJECTS
+        ================================== -->
+
+        <section class="work" id="work">
+
+            <div class="content">
+
+                <div class="reveal">
+
+                    <p class="eyebrow">A collection of ideas</p>
+
+                    <h2 class="section-title">Selected Work</h2>
+
+                    <p class="section-subtitle">
+                        Thoughtfully designed. Purposefully built.
+                    </p>
+
+                </div>
+
+                <!-- Project 01 -->
+
+                <article class="project reveal">
+
+                    <div class="project-number">
+                        <span>01 / Ecosystem</span>
+                        <span>Independent</span>
+                    </div>
+
+                    <a
+                        class="project-art brand-art"
+                        href="https://ladestack.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit LadeStack"
+                    >
+
+                        <div class="brand-orbit"></div>
+
+                        <div class="brand-wordmark">
+                            LadeStack
+                        </div>
+
+                        <div class="brand-caption">
+                            An ecosystem of useful software
+                        </div>
+
+                    </a>
+
+                    <div class="project-description">
+
+                        <h3>LadeStack</h3>
+
+                        <p>
+                            An independent ecosystem of practical
+                            software, developer tools and digital
+                            utilities designed to remove unnecessary
+                            barriers and simplify everyday workflows.
+                        </p>
+
+                        <a
+                            class="project-link"
+                            href="https://ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Explore ecosystem <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Project 02 -->
+
+                <article class="project reveal">
+
+                    <div class="project-number">
+                        <span>02 / Developer Tools</span>
+                        <span>In Development</span>
+                    </div>
+
+                    <a
+                        class="project-art editor-art"
+                        href="https://code.ladestack.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Explore GB Coder"
+                    >
+
+                        <div class="editor" aria-hidden="true">
+
+                            <div class="editor-top">
+                                <i></i><i></i><i></i>
+                                <span>GB Coder — Concept Preview</span>
+                            </div>
+
+                            <div class="editor-body">
+
+                                <div class="code-comment">
+                                    // Create without limits.
+                                </div>
+
+                                <br>
+
+                                <div class="code-text">
+                                    <span class="code-key">const</span>
+                                    developer = {
+                                </div>
+
+                                <div class="code-text">
+                                    &nbsp;&nbsp;name:
+                                    <span class="code-string">"Girish Lade"</span>,
+                                </div>
+
+                                <div class="code-text">
+                                    &nbsp;&nbsp;product:
+                                    <span class="code-string">"GB Coder"</span>,
+                                </div>
+
+                                <div class="code-text">
+                                    &nbsp;&nbsp;mission:
+                                    <span class="code-string">"Make it useful"</span>
+                                </div>
+
+                                <div class="code-text">};</div>
+
+                                <br>
+
+                                <div class="code-key">
+                                    export default developer;
+                                </div>
+
+                            </div>
+
+                            <div class="editor-status">
+                                ● Browser-first development
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                    <div class="project-description">
+
+                        <h3>GB Coder</h3>
+
+                        <p>
+                            A browser-based development environment
+                            focused on making web development
+                            accessible, with integrated coding
+                            workflows, GitHub connectivity and
+                            AI-assisted development.
+                        </p>
+
+                        <a
+                            class="project-link"
+                            href="https://code.ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Explore GB Coder <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Project 03 -->
+
+                <article class="project reveal">
+
+                    <div class="project-number">
+                        <span>03 / Open Source</span>
+                        <span>Experiments</span>
+                    </div>
+
+                    <a
+                        href="https://github.com/girishlade111"
+                        class="project-art"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80"
+                            alt="Programming code displayed on a screen"
+                            width="800"
+                            height="480"
+                            loading="lazy"
+                        >
+
+                        <span class="project-art-label">
+                            Open Source.
+                        </span>
+
+                    </a>
+
+                    <div class="project-description">
+
+                        <h3>Creative Experiments</h3>
+
+                        <p>
+                            An evolving collection of websites,
+                            interfaces, utilities, prototypes and
+                            software experiments exploring the
+                            possibilities of modern web development.
+                        </p>
+
+                        <a
+                            class="project-link"
+                            href="https://github.com/girishlade111"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Explore GitHub <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <div class="project-footer reveal">
+
+                    <a
+                        class="button"
+                        href="https://github.com/girishlade111?tab=repositories"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View all repositories
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             LOCATION
+        ================================== -->
+
+        <section id="location" class="location">
+
+            <div class="content reveal">
+
+                <p class="eyebrow">Rooted in India</p>
+
+                <h2 class="section-title">Location</h2>
+
+                <p class="section-subtitle">
+                    Creating beyond geographical boundaries
+                </p>
+
+                <h3 class="location-name">Maharashtra, India</h3>
+
+                <p class="location-label">
+                    Independent creator. Global perspective.
+                </p>
+
+            </div>
+
+            <div class="location-picture">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85"
+                    alt="Architectural details representing a design-led perspective"
+                    loading="lazy"
+                    width="1000"
+                    height="650"
+                >
+
+                <span class="location-note">
+                    Inspired by architecture & design
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             PHILOSOPHY — PAPER SECTION
+        ================================== -->
+
+        <section id="philosophy" class="paper philosophy">
+
+            <div class="paper-texture"></div>
+            <div class="flower-corner left"></div>
+            <div class="flower-corner right"></div>
+
+            <div class="content">
+
+                <div class="reveal">
+
+                    <p class="eyebrow">The finer details</p>
+
+                    <h2 class="section-title">Philosophy</h2>
+
+                    <p class="section-subtitle">
+                        What I believe in
+                    </p>
+
+                    <p class="body-copy">
+                        Good software is not just about
+                        technology. It is about understanding
+                        people, removing friction and creating
+                        something genuinely useful.
+                    </p>
+
+                </div>
+
+                <div class="principles reveal">
+
+                    <article class="principle">
+                        <h3>Less, but meaningful.</h3>
+                        <p>
+                            Clear interfaces and intentional
+                            interactions over unnecessary complexity.
+                        </p>
+                    </article>
+
+                    <article class="principle">
+                        <h3>Build for everyone.</h3>
+                        <p>
+                            Useful technology should be accessible,
+                            approachable and easy to understand.
+                        </p>
+                    </article>
+
+                    <article class="principle">
+                        <h3>Respect privacy.</h3>
+                        <p>
+                            Thoughtful product decisions that
+                            respect users and their information.
+                        </p>
+                    </article>
+
+                    <article class="principle">
+                        <h3>Never stop exploring.</h3>
+                        <p>
+                            Keep learning, experimenting and
+                            improving through curiosity.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="ornament">
+                    <span>✦</span>
+                </div>
+
+                <p class="body-copy">
+                    Every project is another opportunity
+                    to make the digital world a little better.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Floral Arrangement -->
+
+        <div class="floral-band large" aria-hidden="true">
+
+            <img
+                src="https://images.unsplash.com/photo-1780337092518-6f6c276f7d92?auto=format&fit=crop&w=1100&q=85"
+                alt=""
+                width="1100"
+                height="650"
+                loading="lazy"
+            >
+
+        </div>
+
+        <!-- =================================
+             CONTACT
+        ================================== -->
+
+        <section class="contact" id="contact">
+
+            <div class="content">
+
+                <div class="reveal">
+
+                    <p class="eyebrow">An invitation to connect</p>
+
+                    <h2 class="section-title">
+                        Let's Connect
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Project enquiries & conversations
+                    </p>
+
+                    <h3 class="contact-headline">
+                        Have something<br>
+                        <em>beautiful in mind?</em>
+                    </h3>
+
+                    <p class="body-copy">
+                        Whether it's a product idea, a creative
+                        collaboration or simply a conversation
+                        about technology and design, feel free
+                        to reach out.
+                    </p>
+
+                </div>
+
+                <form class="contact-form reveal" id="contactForm">
+
+                    <div class="field">
+
+                        <label for="name">Your Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="interest">What brings you here?</label>
+
+                        <select id="interest" name="interest" required>
+
+                            <option value="" disabled selected>
+                                Select an interest
+                            </option>
+
+                            <option value="UI/UX Design">
+                                UI/UX Design
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Product Collaboration">
+                                Product Collaboration
+                            </option>
+
+                            <option value="LadeStack Enquiry">
+                                LadeStack Enquiry
+                            </option>
+
+                            <option value="General Conversation">
+                                Just saying hello
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="message">Your Message</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Tell me a little about your idea..."
+                            maxlength="2000"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <button type="submit" class="button">
+
+                        Prepare email
+                        <span class="button-arrow">↗</span>
+
+                    </button>
+
+                    <p class="form-note">
+                        Opens your email application with a prepared message.
+                    </p>
+
+                    <p
+                        class="form-status"
+                        id="formStatus"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <noscript>
+                        <p class="form-note">
+                            Please use the direct email link below.
+                        </p>
+                    </noscript>
+
+                </form>
+
+                <div class="email-direct reveal">
+
+                    <a href="mailto:admin@ladestack.in">
+                        admin@ladestack.in
+                    </a>
+
+                    <br>
+
+                    <button
+                        type="button"
+                        class="copy-email"
+                        id="copyEmail"
+                    >
+                        Copy email address
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="footer">
+
+            <div class="reveal">
+
+                <div class="ornament">
+                    <span>✧</span>
+                </div>
+
+                <h2 class="footer-title">
+                    Until we meet.
+                </h2>
+
+                <p class="footer-tagline">
+                    Designed with intention. Built with curiosity.
+                </p>
+
+                <div class="socials">
+
+                    <a
+                        href="https://github.com/girishlade111"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 19c-4 1-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19 4.2a4.8 4.8 0 0 0-.1-3.7S17.7.2 15 2a13 13 0 0 0-6 0C6.3.2 5.1.5 5.1.5A4.8 4.8 0 0 0 5 4.2a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7A3.4 3.4 0 0 0 9 17.1V21"/>
+                        </svg>
+                        GitHub
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/girish-lade/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/girish_lade_/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M17.5 6.5h.01"/>
+                        </svg>
+                        Instagram
+                    </a>
+
+                    <a
+                        href="https://codepen.io/Girish-Lade-the-looper"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        CodePen ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+        <!-- Final Botanical Composition -->
+
+        <div class="floral-band small" aria-hidden="true">
+
+            <img
+                src="https://images.unsplash.com/photo-1780337092518-6f6c276f7d92?auto=format&fit=crop&w=1100&q=85"
+                alt=""
+                width="1100"
+                height="650"
+                loading="lazy"
+            >
+
+        </div>
+
+        <footer class="footer">
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="year">2026</span> Girish Lade.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    An independent creation by
+                    <a href="https://ladestack.in/">LadeStack</a>.
+                </p>
+
+                <span class="photo-credit">
+                    Photography via
+                    <a href="https://unsplash.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">Unsplash</a>
+                </span>
+
+                <a
+                    href="#home"
+                    class="back-to-top"
+                    aria-label="Back to top"
+                >
+                    ↑
+                </a>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+    <!-- =====================================
+         MOBILE BOTTOM NAVIGATION
+    ====================================== -->
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+
+        <a href="#home" class="active">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v10H3z"/>
+                <path d="M9 20v-7h6v7"/>
+            </svg>
+
+            Home
+
+        </a>
+
+        <a href="#about">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+            </svg>
+
+            About
+
+        </a>
+
+        <a href="#expertise">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>
+            </svg>
+
+            Skills
+
+        </a>
+
+        <a href="#work">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="14" rx="2"/>
+                <path d="M8 7V3h8v4M3 13h18"/>
+            </svg>
+
+            Work
+
+        </a>
+
+        <a href="#contact">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 6 9 7 9-7"/>
+            </svg>
+
+            Contact
+
+        </a>
+
+    </nav>
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            /* Dynamic Footer Year */
+
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
+
+            /* Scroll Reveal */
+
+            const revealElements =
+                document.querySelectorAll(".reveal");
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (
+                "IntersectionObserver" in window &&
+                !reducedMotion
+            ) {
+
+                const revealObserver =
+                    new IntersectionObserver(
+                        (entries, observer) => {
+
+                            entries.forEach(entry => {
+
+                                if (entry.isIntersecting) {
+
+                                    entry.target.classList.add("visible");
+
+                                    observer.unobserve(entry.target);
+
+                                }
+
+                            });
+
+                        },
+                        {
+                            threshold: 0.08,
+                            rootMargin: "0px 0px -15px 0px"
+                        }
+                    );
+
+                revealElements.forEach(element => {
+                    revealObserver.observe(element);
+                });
+
+            } else {
+
+                revealElements.forEach(element => {
+                    element.classList.add("visible");
+                });
+
+            }
+
+            /* Scroll Progress */
+
+            const progressBar =
+                document.getElementById("progressBar");
+
+            const sections =
+                Array.from(document.querySelectorAll("main section[id]"));
+
+            const navLinks =
+                document.querySelectorAll(
+                    ".side-nav a, .mobile-nav a"
+                );
+
+            let ticking = false;
+
+            function updateScroll() {
+
+                const scrollTop = window.scrollY;
+
+                const scrollableHeight =
+                    document.documentElement.scrollHeight -
+                    window.innerHeight;
+
+                const progress =
+                    scrollableHeight > 0
+                        ? scrollTop / scrollableHeight
+                        : 0;
+
+                progressBar.style.transform =
+                    `scaleX(${Math.min(1, Math.max(0, progress))})`;
+
+                let currentSection = "home";
+
+                sections.forEach(section => {
+
+                    const top =
+                        section.getBoundingClientRect().top;
+
+                    if (top <= window.innerHeight * 0.35) {
+                        currentSection = section.id;
+                    }
+
+                });
+
+                navLinks.forEach(link => {
+
+                    const target =
+                        link.getAttribute("href");
+
+                    const active =
+                        target === "#" + currentSection;
+
+                    link.classList.toggle("active", active);
+
+                    if (active) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+
+                });
+
+                ticking = false;
+
+            }
+
+            window.addEventListener(
+                "scroll",
+                () => {
+
+                    if (!ticking) {
+
+                        window.requestAnimationFrame(updateScroll);
+
+                        ticking = true;
+
+                    }
+
+                },
+                { passive: true }
+            );
+
+            window.addEventListener("resize", updateScroll);
+
+            updateScroll();
+
+            /* Functional Contact Form */
+
+            const contactForm =
+                document.getElementById("contactForm");
+
+            const formStatus =
+                document.getElementById("formStatus");
+
+            contactForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                if (!contactForm.reportValidity()) {
+                    return;
+                }
+
+                const data = new FormData(contactForm);
+
+                const name =
+                    String(data.get("name")).trim();
+
+                const email =
+                    String(data.get("email")).trim();
+
+                const interest =
+                    String(data.get("interest")).trim();
+
+                const message =
+                    String(data.get("message")).trim();
+
+                if (!name || !email || !interest || !message) {
+
+                    formStatus.textContent =
+                        "Please complete all fields.";
+
+                    return;
+
+                }
+
+                const subject =
+                    `Portfolio Enquiry — ${interest}`;
+
+                const body = [
+                    "Hello Girish,",
+                    "",
+                    message,
+                    "",
+                    "Name: " + name,
+                    "Email: " + email,
+                    "Interest: " + interest,
+                    "",
+                    "Sent via your portfolio website."
+                ].join("\n");
+
+                const mailto =
+                    "mailto:admin@ladestack.in" +
+                    "?subject=" + encodeURIComponent(subject) +
+                    "&body=" + encodeURIComponent(body);
+
+                formStatus.textContent =
+                    "Your message is prepared. " +
+                    "Please send it from your email application.";
+
+                window.location.href = mailto;
+
+            });
+
+            /* Copy Email Address */
+
+            const copyButton =
+                document.getElementById("copyEmail");
+
+            let copyTimer;
+
+            copyButton.addEventListener("click", async () => {
+
+                try {
+
+                    if (!navigator.clipboard) {
+                        throw new Error("Clipboard unavailable");
+                    }
+
+                    await navigator.clipboard.writeText(
+                        "admin@ladestack.in"
+                    );
+
+                    copyButton.textContent = "Email copied ✓";
+
+                } catch (error) {
+
+                    copyButton.textContent =
+                        "Select the email address to copy";
+
+                }
+
+                clearTimeout(copyTimer);
+
+                copyTimer = setTimeout(() => {
+
+                    copyButton.textContent =
+                        "Copy email address";
+
+                }, 2500);
+
+            });
+
+            /* Image Loading Fallback */
+
+            document.querySelectorAll("img").forEach(img => {
+
+                function handleImageError() {
+
+                    img.style.visibility = "hidden";
+
+                    if (img.parentElement) {
+
+                        img.parentElement.style.backgroundColor =
+                            "#163b30";
+
+                    }
+
+                }
+
+                img.addEventListener(
+                    "error",
+                    handleImageError,
+                    { once: true }
+                );
+
+                if (img.complete && img.naturalWidth === 0) {
+
+                    handleImageError();
+
+                }
+
+            });
+
+        })();
+
+    </script>
+
+</body>
+</html>
